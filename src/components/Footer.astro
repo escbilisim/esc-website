@@ -1,0 +1,135 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="fb-row">
+        <span class="fb-badge">
+          <img src="/ESCLogo.png" alt="" width="40" height="40" />
+        </span>
+        <span class="fb-name">ESC Bilişim</span>
+      </div>
+      <p class="fb-tag">IT'de huzur.</p>
+      <p class="fb-legal">ESC Bilişim ve Danışmanlık Hizmetleri</p>
+    </div>
+
+    <div class="footer-cols">
+      <div>
+        <h4>Hizmetler</h4>
+        <ul>
+          <li><a href="/hizmetler/donanim-tedarigi">Donanım Tedariği</a></li>
+          <li><a href="/hizmetler/yazilim-tedarigi">Yazılım Tedariği</a></li>
+          <li><a href="/hizmetler/it-destek">IT Destek</a></li>
+          <li><a href="/hizmetler/web-tasarim">Web Tasarımı</a></li>
+          <li><a href="/hizmetler/dijital-pazarlama">Dijital Pazarlama</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Şirket</h4>
+        <ul>
+          <li><a href="/hakkinda">Hakkında</a></li>
+          <li><a href="/esc-network">ESC Network</a></li>
+          <li><a href="/sss">SSS</a></li>
+          <li><a href="/iletisim">İletişim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Yasal</h4>
+        <ul>
+          <li><a href="/gizlilik">Gizlilik</a></li>
+          <li><a href="/cerezler">Çerezler</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© {year} ESC Bilişim ve Danışmanlık Hizmetleri. Tüm hakları saklıdır.</span>
+    <span>escbilisim.com</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-9);
+    background: var(--color-primary);
+    color: var(--color-bg);
+    padding-block: var(--space-8) var(--space-5);
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-7);
+    padding-bottom: var(--space-7);
+    border-bottom: 1px solid rgba(250, 250, 247, 0.12);
+  }
+  @media (max-width: 720px) { .footer-inner { grid-template-columns: 1fr; } }
+
+  .fb-row { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+  .fb-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: var(--color-bg);
+    border-radius: 14px;
+    padding: 4px;
+    box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.32);
+    flex-shrink: 0;
+  }
+  .fb-badge img { width: 40px; height: 40px; object-fit: contain; }
+  .fb-name { font-weight: 700; font-size: 18px; letter-spacing: -0.015em; }
+  .fb-tag {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-accent);
+    letter-spacing: 0.02em;
+    margin: 0 0 var(--space-3);
+  }
+  .fb-legal {
+    font-size: 13px;
+    color: rgba(250, 250, 247, 0.7);
+    margin: 0;
+  }
+
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+  @media (max-width: 560px) { .footer-cols { grid-template-columns: 1fr; } }
+
+  .footer-cols h4 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin: 0 0 var(--space-3);
+  }
+  .footer-cols ul {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .footer-cols a {
+    color: rgba(250, 250, 247, 0.78);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .footer-cols a:hover { color: var(--color-bg); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-5);
+    font-size: 13px;
+    color: rgba(250, 250, 247, 0.6);
+  }
+</style>

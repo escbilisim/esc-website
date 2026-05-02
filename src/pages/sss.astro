@@ -1,0 +1,324 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+interface FaqGroup {
+  title: string;
+  badge: string;
+  items: FaqItem[];
+}
+
+const groups: FaqGroup[] = [
+  {
+    title: 'Genel',
+    badge: 'Başlangıç',
+    items: [
+      {
+        q: 'ESC Bilişim ne yapar?',
+        a: 'Kurumsal firmalara donanım/yazılım tedariği, IT destek paketleri, ESC Network kolektif satın alma, web tasarımı, SEO ve dijital pazarlama hizmetleri veririz. Donanımdan kâr etmiyor, sabit %10 hizmet bedeli alıyoruz.',
+      },
+      {
+        q: 'Hangi büyüklükteki firmalara hizmet veriyorsunuz?',
+        a: 'Küçük, orta ve büyük ölçekli kurumsal firmalar. 5 kullanıcılı bir ofisten 100+ kullanıcılı bir şirkete kadar destek paketlerimiz ölçeklenir.',
+      },
+      {
+        q: 'Hangi sektörlere hizmet veriyorsunuz?',
+        a: 'Sektör bağımsız çalışıyoruz. Üretim, hizmet, ofis tabanlı tüm sektörlerdeki firmalar müşterimiz olabilir. Sektörünüze özel bir gereksinim varsa ön görüşmede konuşalım.',
+      },
+      {
+        q: '15 dakikalık ön görüşme ücretli mi?',
+        a: 'Hayır. İlk görüşme tamamen ücretsiz. Sözleşme veya teklif baskısı yok. Önerimiz size uymazsa açıkça söyleriz.',
+      },
+    ],
+  },
+  {
+    title: 'Donanım Tedariği',
+    badge: 'Şeffaf Fiyat',
+    items: [
+      {
+        q: 'Donanımdan neden kâr etmiyorsunuz?',
+        a: 'Klasik bayilik modelinde fiyat üstüne %20-40 kâr koyulur ve müşteriden saklanır. Biz farklı bir model seçtik: en iyi piyasa fiyatını buluyor, üzerine sabit %10 hizmet bedeli ekliyoruz. Faturada her iki kalem ayrı görünür.',
+      },
+      {
+        q: 'Hizmet bedelinin karşılığı nedir?',
+        a: 'Tedarikçi araştırma, fiyat pazarlığı, satın alma süreci, garanti takibi, kurulum koordinasyonu ve fatura yönetimi. Bunların tamamı %10 içinde.',
+      },
+      {
+        q: 'Tedarikçinin bana doğrudan satışından farkı ne?',
+        a: 'Tek başınıza tedarikçiden alacağınız fiyat hacim üzerinden belirlenir. ESC Network sayesinde birleşik talep oluşturup büyük ölçek fiyatlarına erişiyoruz. Üzerine sabit %10 koysak bile çoğu durumda tek başına alımdan daha avantajlı oluyor.',
+      },
+    ],
+  },
+  {
+    title: 'ESC Network',
+    badge: 'Kolektif Alım',
+    items: [
+      {
+        q: 'ESC Network nedir?',
+        a: 'Birden fazla müşteri firmamızın IT taleplerini birleştirerek tedarikçilerden tek başınıza alamayacağınız fiyat ve şartlara erişmenizi sağlayan kolektif bir satın alma modelidir.',
+      },
+      {
+        q: 'Network üyeliği için ücret var mı?',
+        a: "Hayır. Üyelik ücretsiz. Aktif satın alımda %10 hizmet bedeli haricinde gizli kalem yok. Bağlayıcı taahhüt de yok; ihtiyaç olduğunda Network'ten alabilir, istemezseniz almazsınız.",
+      },
+      {
+        q: 'Network ile fiyat avantajı ne kadar?',
+        a: 'Hacme ve kategoriye göre değişir. Tipik bir donanım alımında %8-15 fiyat avantajı + uzun ödeme vadesi + ek garanti süresi sağlanır. Üyelik öncesi somut bir senaryo üzerinde hesaplama yapabiliriz.',
+      },
+    ],
+  },
+  {
+    title: 'IT Destek Paketleri',
+    badge: 'Aylık Destek',
+    items: [
+      {
+        q: 'Sözleşme imzalamam gerekiyor mu?',
+        a: 'Hayır. Aylık çalışıyoruz. Memnun kalmazsanız ay sonunda bırakabilirsiniz. Cayma ücreti veya ceza yok.',
+      },
+      {
+        q: 'Yanıt süresi ne kadar?',
+        a: 'Standart pakette aynı iş günü içinde, genişletilmiş pakette 4 saat içinde. Acil durumlarda telefon hattımız öncelikli.',
+      },
+      {
+        q: 'Yerinde ziyaret istersem?',
+        a: 'Standart pakette aylık 1 yerinde ziyaret dahil. Ek ziyaret talep ederseniz ulaşım ve süre maliyeti üzerinden hesaplanır.',
+      },
+      {
+        q: 'Kullanıcı sayım değişirse ne olur?',
+        a: 'Aylık olarak güncellenir. Yeni kullanıcı eklerseniz sonraki faturaya yansır, çıkarırsanız da aynı şekilde. Sürpriz yok.',
+      },
+      {
+        q: 'Donanım fiyatı ile destek paketi ücreti aynı mı?',
+        a: 'Hayır, tamamen ayrı kalemler. Donanım: en iyi piyasa fiyatı + sabit %10 hizmet bedeli. Destek paketi: aylık sabit + ek kullanıcı. İkisini istediğiniz gibi ayrı veya birlikte alabilirsiniz.',
+      },
+    ],
+  },
+  {
+    title: 'Çalışma Süreci',
+    badge: 'Nasıl Çalışırız',
+    items: [
+      {
+        q: 'Görüşmeden sonra ne olur?',
+        a: 'Görüşme sonrası 1-3 iş günü içinde size özel sade bir öneri yazarız: hangi donanım, hangi yazılım, hangi destek paketi, şeffaf maliyet kalemleriyle. Kabul ederseniz kuruluma başlarız.',
+      },
+      {
+        q: 'Mevcut altyapımızı bozmadan geçiş yapabilir misiniz?',
+        a: 'Evet. Geçiş süresince eski sistem çalışmaya devam eder, yeni sistem yan yana kurulur. Operasyon ve çalışan iş akışı bozulmadan teslim ederiz.',
+      },
+      {
+        q: 'Hangi şehirlerde hizmet veriyorsunuz?',
+        a: 'Uzaktan destek tüm Türkiye geneli. Yerinde müdahale şu an İstanbul ve çevresinde, talep durumuna göre genişliyor.',
+      },
+      {
+        q: 'Mevcut IT departmanımız varsa?',
+        a: 'IT departmanınızla birlikte çalışabiliriz. Onlara yük olmak değil, eksik kalan tarafları desteklemek için varız (donanım tedariği, kapasite yönetimi, özel projeler).',
+      },
+    ],
+  },
+];
+
+// FAQPage JSON-LD schema (bütün soruları tek listeye topluyoruz)
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: groups.flatMap((g) =>
+    g.items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    }))
+  ),
+};
+---
+<Layout
+  title="Sıkça Sorulan Sorular"
+  description="ESC Bilişim hakkında sıkça sorulan sorular: donanım tedariği, IT destek paketleri, ESC Network, çalışma süreci ve fiyatlandırma."
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(faqSchema)}
+  />
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <span class="badge badge-soft">Sıkça Sorulan</span>
+      <h1>Merak edilenler.</h1>
+      <p class="lead">
+        Donanım tedariğinden destek paketlerine, ESC Network'ten çalışma sürecine kadar
+        en sık sorulan sorular ve net cevapları.
+      </p>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <section class="toc-section">
+    <div class="container">
+      <nav class="toc" aria-label="Konu başlıkları">
+        {groups.map((g) => (
+          <a href={`#${g.title.toLowerCase().replace(/\s+/g, '-').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u')}`}>
+            {g.title}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <!-- FAQ GROUPS -->
+  {groups.map((g) => {
+    const slug = g.title
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/ç/g, 'c')
+      .replace(/ğ/g, 'g')
+      .replace(/ı/g, 'i')
+      .replace(/ö/g, 'o')
+      .replace(/ş/g, 's')
+      .replace(/ü/g, 'u');
+    return (
+      <section class="section faq-group" id={slug}>
+        <div class="container">
+          <header class="group-head">
+            <span class="badge badge-accent">{g.badge}</span>
+            <h2>{g.title}</h2>
+          </header>
+
+          <div class="faq-grid">
+            {g.items.map((item) => (
+              <details>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <!-- CTA -->
+  <section class="section cta-section">
+    <div class="container cta-strip">
+      <div>
+        <h2>Aradığınızı bulamadınız mı?</h2>
+        <p class="muted">15 dakikalık ön görüşmede sorularınızı tek tek konuşalım.</p>
+      </div>
+      <a class="btn btn-accent" href="/iletisim">Görüşme planla →</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding-block: var(--space-9) var(--space-7);
+    background:
+      radial-gradient(circle at 90% 20%, rgba(201, 152, 90, 0.12), transparent 60%),
+      radial-gradient(circle at 10% 90%, rgba(45, 74, 62, 0.08), transparent 60%);
+  }
+  .page-hero-inner { max-width: 760px; }
+  .page-hero h1 { margin: var(--space-3) 0 var(--space-4); }
+  .page-hero p { margin: 0; }
+
+  .toc-section {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 80px;
+    z-index: 20;
+  }
+  .toc {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    padding-block: var(--space-3);
+  }
+  .toc a {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: rgba(45, 74, 62, 0.06);
+    color: var(--color-primary);
+    transition: background 0.2s var(--ease);
+  }
+  .toc a:hover { background: rgba(45, 74, 62, 0.14); }
+
+  .faq-group { padding-block: var(--space-7); }
+  .faq-group:nth-child(odd) { background: #F2F0EA; }
+
+  .group-head {
+    max-width: 760px;
+    margin: 0 auto var(--space-6);
+    text-align: center;
+  }
+  .group-head .badge { margin-bottom: var(--space-3); }
+  .group-head h2 { margin: 0; }
+
+  .faq-grid {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .faq-grid details {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .faq-group:nth-child(odd) .faq-grid details {
+    background: var(--color-bg);
+  }
+  .faq-grid summary {
+    cursor: pointer;
+    padding: var(--space-4) var(--space-5);
+    font-size: 16px;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .faq-grid summary::-webkit-details-marker { display: none; }
+  .faq-grid summary::after {
+    content: '+';
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--color-accent);
+    flex-shrink: 0;
+    transition: transform 0.2s var(--ease);
+  }
+  .faq-grid details[open] summary::after { transform: rotate(45deg); }
+  .faq-grid details p {
+    margin: 0;
+    padding: 0 var(--space-5) var(--space-5);
+    font-size: 15px;
+    color: var(--color-muted);
+    line-height: 1.6;
+  }
+
+  .cta-strip {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-5);
+    align-items: center;
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-radius: var(--radius-xl);
+    padding: var(--space-7);
+    background-image: radial-gradient(circle at 90% 50%, rgba(201, 152, 90, 0.18), transparent 50%);
+  }
+  @media (max-width: 720px) { .cta-strip { grid-template-columns: 1fr; } }
+  .cta-strip h2 { color: var(--color-bg); margin: 0 0 var(--space-2); }
+  .cta-strip .muted { color: rgba(250, 250, 247, 0.78); margin: 0; }
+  .cta-strip .btn { justify-self: end; }
+  @media (max-width: 720px) { .cta-strip .btn { justify-self: start; } }
+</style>

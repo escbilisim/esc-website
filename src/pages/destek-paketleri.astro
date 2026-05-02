@@ -1,0 +1,434 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Aylık IT Destek Paketleri"
+  description="Sözleşmesiz, şeffaf aylık IT destek paketleri. 1-10 kullanıcı için 5.000 ₺, ek kullanıcı başı 250 ₺. Sınırsız uzaktan destek + yerinde müdahale."
+>
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <span class="badge badge-soft">Aylık IT Destek</span>
+      <h1>Şeffaf, sözleşmesiz<br>destek paketleri.</h1>
+      <p class="lead">
+        Tek standart paket + büyüdükçe ölçeklenen ek kullanıcı ücreti. Ön ödeme yok,
+        ceza yok, dilediğiniz zaman bırakabilirsiniz.
+      </p>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="section">
+    <div class="container">
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="pc-tag">Standart</div>
+          <h2>1-10 Kullanıcı</h2>
+          <p class="pc-desc">Şirket içi IT problemlerine sınırsız uzaktan destek. Yerinde müdahale dahil. Çoğu küçük ekip için yeterli.</p>
+          <div class="pc-price">
+            <span class="price-value">5.000 ₺</span>
+            <span class="price-suffix">/ ay + KDV</span>
+          </div>
+          <ul class="pc-feats">
+            <li>Sınırsız uzaktan destek (telefon, e-posta, uzak masaüstü)</li>
+            <li>Aylık 1 yerinde ziyaret</li>
+            <li>Donanım/yazılım tedarik desteği</li>
+            <li>Kullanıcı hesap ve yetki yönetimi</li>
+            <li>Yedekleme ve güvenlik kontrolü</li>
+            <li>Sözleşmesiz, ön ödeme yok</li>
+          </ul>
+          <a class="btn btn-ghost" href="/iletisim">Görüşme planla</a>
+        </article>
+
+        <article class="price-card price-card-featured">
+          <div class="pc-tag">Genişletilmiş</div>
+          <h2>10+ Kullanıcı</h2>
+          <p class="pc-desc">Standart paketin tüm avantajları + her ek kullanıcı için sabit ücret. Büyüdükçe maliyetiniz öngörülebilir kalır.</p>
+          <div class="pc-price">
+            <span class="price-value">+ 250 ₺</span>
+            <span class="price-suffix">/ ek kullanıcı / ay + KDV</span>
+          </div>
+          <ul class="pc-feats">
+            <li>Standart paketteki her şey</li>
+            <li>Öncelikli yanıt süresi (4 saat içinde)</li>
+            <li>Aylık raporlama</li>
+            <li>Çoklu lokasyon desteği</li>
+            <li>Yerinde ziyaret sıklığı talep üzerine</li>
+            <li>İş sürekliliği planı danışmanlığı</li>
+          </ul>
+          <a class="btn btn-accent" href="/iletisim">Hemen görüşelim</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR / EXAMPLE -->
+  <section class="section calc-section">
+    <div class="container">
+      <header class="section-head">
+        <span class="badge badge-accent">Örnek hesaplama</span>
+        <h2>Aylık ne kadar ödersiniz?</h2>
+        <p class="muted">Kullanıcı sayısına göre 3 senaryo. KDV hariç fiyatlardır.</p>
+      </header>
+
+      <div class="calc-grid">
+        <div class="calc-card">
+          <div class="calc-users">5 kullanıcı</div>
+          <div class="calc-formula">5.000 ₺ <span>(standart paket)</span></div>
+          <div class="calc-total">5.000 ₺ <small>/ ay</small></div>
+        </div>
+        <div class="calc-card calc-card-featured">
+          <div class="calc-users">25 kullanıcı</div>
+          <div class="calc-formula">5.000 ₺ + (15 × 250 ₺)</div>
+          <div class="calc-total">8.750 ₺ <small>/ ay</small></div>
+        </div>
+        <div class="calc-card">
+          <div class="calc-users">50 kullanıcı</div>
+          <div class="calc-formula">5.000 ₺ + (40 × 250 ₺)</div>
+          <div class="calc-total">15.000 ₺ <small>/ ay</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S INCLUDED -->
+  <section class="section">
+    <div class="container">
+      <header class="section-head">
+        <span class="badge badge-soft">Kapsam</span>
+        <h2>Pakete dahil olan ve olmayan</h2>
+        <p class="muted">Sürpriz fatura olmaması için kapsam baştan net.</p>
+      </header>
+
+      <div class="scope-grid">
+        <div class="scope-card scope-yes">
+          <h3>Pakete dahil</h3>
+          <ul>
+            <li>Çalışan IT destek talepleri (yazılım, donanım, ağ)</li>
+            <li>E-posta, ofis yazılımı, dosya paylaşımı sorunları</li>
+            <li>Ağ bağlantı sorunları, yazıcı kurulumu</li>
+            <li>Antivirüs ve güvenlik güncellemeleri</li>
+            <li>Yedekleme yönetimi</li>
+            <li>Yeni cihaz kurulumu (paket içi sayıdaki kadar)</li>
+            <li>Kullanıcı hesap açma/kapama</li>
+          </ul>
+        </div>
+        <div class="scope-card scope-no">
+          <h3>Pakete dahil değil</h3>
+          <ul>
+            <li>Donanım satın alımı (ayrı: en iyi fiyat + %10)</li>
+            <li>Yazılım lisans alımı (ayrı kalem)</li>
+            <li>Custom yazılım geliştirme (ayrı proje)</li>
+            <li>Sunucu kurulumu / büyük ölçekli kablolama</li>
+            <li>Web tasarımı, SEO, dijital pazarlama (ayrı hizmetler)</li>
+            <li>İş saatleri dışı acil çağrı (ek ücret)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-section">
+    <div class="container">
+      <header class="section-head">
+        <span class="badge badge-soft">Sıkça Sorulan</span>
+        <h2>Destek paketleri hakkında</h2>
+      </header>
+
+      <div class="faq-grid">
+        <details>
+          <summary>Sözleşme imzalamam gerekiyor mu?</summary>
+          <p>Hayır. Aylık çalışıyoruz. Memnun kalmazsanız ay sonunda bırakabilirsiniz. Cayma ücreti veya ceza yok.</p>
+        </details>
+        <details>
+          <summary>Yanıt süresi ne kadar?</summary>
+          <p>Standart pakette aynı iş günü içinde, genişletilmiş pakette 4 saat içinde. Acil durumlarda telefon hattımız öncelikli.</p>
+        </details>
+        <details>
+          <summary>Yerinde ziyaret istersem?</summary>
+          <p>Standart pakette aylık 1 yerinde ziyaret dahil. Ek ziyaret talep ederseniz ulaşım ve süre maliyeti üzerine hesaplanır.</p>
+        </details>
+        <details>
+          <summary>Donanım fiyatı ile destek paketi nasıl ayrışıyor?</summary>
+          <p>Tamamen ayrı kalemler. Donanım: en iyi piyasa fiyatı + sabit %10 hizmet bedeli. Destek paketi: aylık sabit + ek kullanıcı. İkisini istediğiniz gibi ayrı veya birlikte alabilirsiniz.</p>
+        </details>
+        <details>
+          <summary>Kullanıcı sayım değişirse?</summary>
+          <p>Aylık olarak güncellenir. Yeni kullanıcı eklerseniz sonraki faturaya yansır, çıkarırsanız da aynı şekilde. Sürpriz yok.</p>
+        </details>
+        <details>
+          <summary>Hangi sektörlere hizmet veriyorsunuz?</summary>
+          <p>Sektör bağımsız. Üretim, hizmet, ofis tabanlı tüm KOBİ'ler ve büyük ölçekli işletmeler. Sektörünüze özel bir gereksinim varsa ön görüşmede konuşalım.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section">
+    <div class="container cta-strip">
+      <div>
+        <h2>Hangi paket uyar bilelim.</h2>
+        <p class="muted">15 dakikalık ön görüşmede mevcut altyapınızı dinleyip net bir öneri yapalım.</p>
+      </div>
+      <a class="btn btn-accent" href="/iletisim">Görüşme planla →</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* PAGE HERO */
+  .page-hero {
+    padding-block: var(--space-9) var(--space-7);
+    background:
+      radial-gradient(circle at 90% 20%, rgba(201, 152, 90, 0.12), transparent 60%),
+      radial-gradient(circle at 10% 90%, rgba(45, 74, 62, 0.08), transparent 60%);
+  }
+  .page-hero-inner { max-width: 760px; }
+  .page-hero h1 { margin: var(--space-3) 0 var(--space-4); }
+  .page-hero p { margin: 0; }
+
+  /* PRICING (same tokens as home, kept consistent) */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  @media (max-width: 720px) { .pricing-grid { grid-template-columns: 1fr; } }
+  .price-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+  }
+  .pc-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: var(--space-2);
+  }
+  .price-card h2 { font-size: 28px; margin: 0 0 var(--space-2); }
+  .pc-desc {
+    font-size: 14px;
+    color: var(--color-muted);
+    line-height: 1.55;
+    margin: 0 0 var(--space-5);
+  }
+  .pc-price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+  }
+  .price-value {
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+  }
+  .price-suffix { font-size: 13px; font-weight: 500; color: var(--color-muted); }
+  .pc-feats {
+    list-style: none;
+    margin: 0 0 var(--space-5);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .pc-feats li {
+    font-size: 14px;
+    color: var(--color-text);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+  .pc-feats li::before {
+    content: '✓';
+    color: var(--color-primary);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .price-card .btn { margin-top: auto; justify-content: center; }
+  .price-card-featured {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-color: var(--color-primary);
+    box-shadow: 0 32px 64px -32px rgba(20, 32, 26, 0.32);
+  }
+  .price-card-featured h2 { color: var(--color-bg); }
+  .price-card-featured .pc-tag { color: var(--color-accent); }
+  .price-card-featured .pc-desc { color: rgba(250, 250, 247, 0.78); }
+  .price-card-featured .price-value { color: var(--color-bg); }
+  .price-card-featured .price-suffix { color: rgba(250, 250, 247, 0.6); }
+  .price-card-featured .pc-feats li { color: rgba(250, 250, 247, 0.92); }
+  .price-card-featured .pc-feats li::before { color: var(--color-accent); }
+
+  /* SECTION HEAD */
+  .section-head {
+    max-width: 720px;
+    margin: 0 auto var(--space-7);
+    text-align: center;
+  }
+  .section-head .badge { margin-bottom: var(--space-3); }
+  .section-head h2 { margin-bottom: var(--space-3); }
+  .section-head p { margin: 0; }
+
+  /* CALCULATOR */
+  .calc-section { background: #F2F0EA; }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  @media (max-width: 720px) { .calc-grid { grid-template-columns: 1fr; } }
+  .calc-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    text-align: center;
+  }
+  .calc-card-featured {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-color: var(--color-primary);
+  }
+  .calc-users {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: var(--space-3);
+  }
+  .calc-card-featured .calc-users { color: var(--color-accent); }
+  .calc-formula {
+    font-size: 15px;
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+    font-weight: 500;
+  }
+  .calc-formula span { color: var(--color-muted); font-size: 13px; }
+  .calc-card-featured .calc-formula { color: rgba(250, 250, 247, 0.85); }
+  .calc-total {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--color-text);
+  }
+  .calc-card-featured .calc-total { color: var(--color-bg); }
+  .calc-total small {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-muted);
+    letter-spacing: 0;
+  }
+  .calc-card-featured .calc-total small { color: rgba(250, 250, 247, 0.6); }
+
+  /* SCOPE */
+  .scope-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  @media (max-width: 720px) { .scope-grid { grid-template-columns: 1fr; } }
+  .scope-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+  .scope-card h3 { margin: 0 0 var(--space-4); font-size: 18px; }
+  .scope-yes h3 { color: var(--color-primary); }
+  .scope-no h3 { color: var(--color-muted); }
+  .scope-card ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .scope-card li {
+    font-size: 14px;
+    color: var(--color-text);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding-block: 6px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .scope-card li:last-child { border-bottom: none; }
+  .scope-yes li::before { content: '✓'; color: var(--color-primary); font-weight: 800; flex-shrink: 0; }
+  .scope-no li::before { content: '×'; color: var(--color-muted); font-weight: 800; flex-shrink: 0; font-size: 16px; }
+
+  /* FAQ */
+  .faq-section { background: #F2F0EA; }
+  .faq-grid {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .faq-grid details {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .faq-grid summary {
+    cursor: pointer;
+    padding: var(--space-4) var(--space-5);
+    font-size: 16px;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .faq-grid summary::-webkit-details-marker { display: none; }
+  .faq-grid summary::after {
+    content: '+';
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--color-accent);
+    transition: transform 0.2s var(--ease);
+  }
+  .faq-grid details[open] summary::after { transform: rotate(45deg); }
+  .faq-grid details p {
+    margin: 0;
+    padding: 0 var(--space-5) var(--space-5);
+    font-size: 15px;
+    color: var(--color-muted);
+    line-height: 1.6;
+  }
+
+  /* CTA */
+  .cta-strip {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-5);
+    align-items: center;
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-radius: var(--radius-xl);
+    padding: var(--space-7);
+    background-image: radial-gradient(circle at 90% 50%, rgba(201, 152, 90, 0.18), transparent 50%);
+  }
+  @media (max-width: 720px) { .cta-strip { grid-template-columns: 1fr; } }
+  .cta-strip h2 { color: var(--color-bg); margin: 0 0 var(--space-2); }
+  .cta-strip .muted { color: rgba(250, 250, 247, 0.78); margin: 0; }
+  .cta-strip .btn { justify-self: end; }
+  @media (max-width: 720px) { .cta-strip .btn { justify-self: start; } }
+</style>

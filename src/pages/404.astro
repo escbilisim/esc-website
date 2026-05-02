@@ -1,0 +1,126 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Sayfa bulunamadı"
+  description="Aradığınız sayfa bulunamadı. ESC Bilişim anasayfasına dönerek doğru sayfayı bulabilirsiniz."
+  noindex={true}
+>
+  <section class="error-page">
+    <div class="container error-inner">
+      <div class="error-mark" aria-hidden="true">
+        <span class="key-cap">ESC</span>
+      </div>
+
+      <span class="badge badge-soft">404</span>
+      <h1>Bu sayfa<br>kaçmış olabilir.</h1>
+      <p class="lead">
+        Aradığınız sayfa taşınmış, silinmiş veya hiç var olmamış olabilir.
+        Aşağıdaki bağlantılardan ihtiyacınıza ulaşabilirsiniz.
+      </p>
+
+      <div class="error-ctas">
+        <a class="btn btn-primary" href="/">Anasayfaya dön</a>
+        <a class="btn btn-ghost" href="/iletisim">Bize ulaşın</a>
+      </div>
+
+      <nav class="error-nav" aria-label="Hızlı bağlantılar">
+        <p class="error-nav-label">Sık ziyaret edilenler</p>
+        <ul>
+          <li><a href="/destek-paketleri">Destek Paketleri</a></li>
+          <li><a href="/esc-network">ESC Network</a></li>
+          <li><a href="/sss">Sıkça Sorulanlar</a></li>
+          <li><a href="/iletisim">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .error-page {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    padding-block: var(--space-9);
+    background:
+      radial-gradient(circle at 80% 20%, rgba(201, 152, 90, 0.14), transparent 60%),
+      radial-gradient(circle at 20% 80%, rgba(45, 74, 62, 0.10), transparent 60%);
+  }
+  .error-inner {
+    max-width: 640px;
+    text-align: center;
+  }
+  .error-mark {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-6);
+  }
+  .key-cap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    background: var(--color-text);
+    color: var(--color-bg);
+    border-radius: var(--radius-lg);
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    box-shadow:
+      0 4px 0 #0A1410,
+      0 16px 32px -12px rgba(20, 32, 26, 0.5);
+    transform: translateY(0);
+    transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+  }
+  .key-cap:hover {
+    transform: translateY(2px);
+    box-shadow:
+      0 2px 0 #0A1410,
+      0 12px 24px -10px rgba(20, 32, 26, 0.4);
+  }
+
+  .error-page .badge { margin-bottom: var(--space-3); }
+  .error-page h1 { margin: 0 0 var(--space-4); }
+  .error-page p { margin: 0 0 var(--space-5); }
+
+  .error-ctas {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-7);
+  }
+
+  .error-nav {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-5);
+  }
+  .error-nav-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin: 0 0 var(--space-3);
+  }
+  .error-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .error-nav a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(45, 74, 62, 0.3);
+  }
+  .error-nav a:hover { text-decoration-color: var(--color-primary); }
+</style>

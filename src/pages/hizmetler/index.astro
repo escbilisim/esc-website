@@ -1,0 +1,228 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { services } from '../../data/services.ts';
+
+// Sıralama
+const sorted = [...services].sort((a, b) => a.order - b.order);
+
+// Kategoriye göre grupla
+const byCategory = sorted.reduce<Record<string, typeof services>>((acc, s) => {
+  if (!acc[s.category]) acc[s.category] = [];
+  acc[s.category].push(s);
+  return acc;
+}, {});
+---
+<Layout
+  title="Hizmetler · Tek elden 9 IT çözümü"
+  description="ESC Bilişim'in 9 hizmet kategorisi: donanım ve yazılım tedariği, ESC Network, IT destek paketleri, web tasarımı, SEO, sosyal medya ve dijital pazarlama."
+>
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <span class="badge badge-soft">Hizmetler</span>
+      <h1>Tek elden<br>9 IT çözümü.</h1>
+      <p class="lead">
+        Donanım, yazılım, destek ve dijital. İşinizin IT tarafını tamamen size devrediyoruz.
+        Tüm hizmetlerde aynı prensip: şeffaf fiyatlandırma, sözleşmesiz çalışma, sürtünmesiz teslim.
+      </p>
+    </div>
+  </section>
+
+  <!-- CATEGORY-GROUPED SERVICES -->
+  {Object.entries(byCategory).map(([category, list]) => (
+    <section class="section cat-section">
+      <div class="container">
+        <header class="cat-head">
+          <span class="badge badge-accent">{category}</span>
+          <h2>{
+            category === 'Tedarik' ? 'Donanım ve yazılım tedariği' :
+            category === 'Kolektif Alım' ? 'ESC Network' :
+            category === 'Aylık Destek' ? 'Aylık IT Destek' :
+            category === 'Bakım' ? 'Yazılım bakım hizmetleri' :
+            category === 'Dijital' ? 'Dijital varlık ve pazarlama' :
+            category
+          }</h2>
+        </header>
+
+        <div class={`services-grid ${list.length === 1 ? 'single' : ''}`}>
+          {list.map((s) => (
+            <a
+              class={`service-card ${s.featured ? 'featured' : ''}`}
+              href={s.externalRoute ?? `/hizmetler/${s.slug}`}
+            >
+              {s.featured && <span class="card-tag">Öne çıkan</span>}
+              <div class="card-cat">{s.category}</div>
+              <h3>{s.title}</h3>
+              <p>{s.shortDescription}</p>
+              <span class="card-arrow">Detay →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- WHY ALL UNDER ONE ROOF -->
+  <section class="section why-section">
+    <div class="container">
+      <header class="section-head">
+        <span class="badge badge-soft">Neden tek tedarikçi</span>
+        <h2>Sürtünmesiz IT için tek nokta.</h2>
+        <p class="muted">9 farklı tedarikçi yerine 1 ekip. Koordinasyon yorgunluğu sizde değil bizde.</p>
+      </header>
+
+      <div class="why-grid">
+        <article class="why-card">
+          <h3>Tek fatura, tek temas</h3>
+          <p>Donanımdan dijital pazarlamaya tüm hizmetler tek faturada. Ayrı ayrı tedarikçi yönetmiyorsunuz.</p>
+        </article>
+        <article class="why-card">
+          <h3>Hizmetler birbirini destekler</h3>
+          <p>Web sitesini biz yapıyorsak SEO ve dijital pazarlamayı da entegre kurabiliyoruz. Tutarlılık ve hız avantajı.</p>
+        </article>
+        <article class="why-card">
+          <h3>Şeffaflık her hizmette aynı</h3>
+          <p>Donanımda %10, dijitalde aylık sabit. Hangi hizmette ne ödediğiniz her zaman net.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section">
+    <div class="container cta-strip">
+      <div>
+        <h2>Hangisi size uygun, beraber bulalım.</h2>
+        <p class="muted">15 dakikalık ön görüşmede mevcut altyapınızı dinleyip net bir öneri hazırlayalım.</p>
+      </div>
+      <a class="btn btn-accent" href="/iletisim">Görüşme planla →</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding-block: var(--space-9) var(--space-7);
+    background:
+      radial-gradient(circle at 90% 20%, rgba(201, 152, 90, 0.12), transparent 60%),
+      radial-gradient(circle at 10% 90%, rgba(45, 74, 62, 0.08), transparent 60%);
+  }
+  .page-hero-inner { max-width: 760px; }
+  .page-hero h1 { margin: var(--space-3) 0 var(--space-4); }
+  .page-hero p { margin: 0; }
+
+  .cat-section { padding-block: var(--space-7); }
+  .cat-section:nth-of-type(odd) { background: #F2F0EA; }
+  .cat-head { margin-bottom: var(--space-6); }
+  .cat-head .badge { margin-bottom: var(--space-2); }
+  .cat-head h2 { margin: 0; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+  .services-grid.single { grid-template-columns: 1fr; max-width: 720px; }
+  @media (max-width: 720px) { .services-grid { grid-template-columns: 1fr; } }
+
+  .service-card {
+    position: relative;
+    display: block;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .cat-section:nth-of-type(odd) .service-card { background: var(--color-bg); }
+  .service-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-primary);
+    box-shadow: 0 16px 32px -16px rgba(20, 32, 26, 0.16);
+    color: var(--color-text);
+  }
+  .service-card.featured {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-color: var(--color-primary);
+  }
+  .service-card.featured h3 { color: var(--color-bg); }
+  .service-card.featured p { color: rgba(250, 250, 247, 0.78); }
+  .service-card.featured .card-cat { color: var(--color-accent); }
+  .service-card.featured .card-arrow { color: var(--color-accent); }
+  .service-card.featured:hover { color: var(--color-bg); }
+
+  .card-tag {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--color-accent);
+    color: var(--color-text);
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+  }
+  .card-cat {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: var(--space-2);
+  }
+  .service-card h3 { margin: 0 0 var(--space-2); font-size: 20px; }
+  .service-card p { margin: 0 0 var(--space-3); font-size: 14px; color: var(--color-muted); line-height: 1.55; }
+  .card-arrow {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  /* WHY */
+  .why-section { background: var(--color-bg); }
+  .section-head {
+    max-width: 720px;
+    margin: 0 auto var(--space-7);
+    text-align: center;
+  }
+  .section-head .badge { margin-bottom: var(--space-3); }
+  .section-head h2 { margin-bottom: var(--space-3); }
+  .section-head p { margin: 0; }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+  @media (max-width: 920px) { .why-grid { grid-template-columns: 1fr; } }
+  .why-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+  .why-card h3 { font-size: 20px; margin: 0 0 var(--space-3); }
+  .why-card p { margin: 0; color: var(--color-muted); font-size: 15px; line-height: 1.6; }
+
+  /* CTA */
+  .cta-strip {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-5);
+    align-items: center;
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-radius: var(--radius-xl);
+    padding: var(--space-7);
+    background-image: radial-gradient(circle at 90% 50%, rgba(201, 152, 90, 0.18), transparent 50%);
+  }
+  @media (max-width: 720px) { .cta-strip { grid-template-columns: 1fr; } }
+  .cta-strip h2 { color: var(--color-bg); margin: 0 0 var(--space-2); }
+  .cta-strip .muted { color: rgba(250, 250, 247, 0.78); margin: 0; }
+  .cta-strip .btn { justify-self: end; }
+  @media (max-width: 720px) { .cta-strip .btn { justify-self: start; } }
+</style>

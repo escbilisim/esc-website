@@ -1,0 +1,499 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getDetailServices, getRelated, type Service } from '../../data/services.ts';
+
+export async function getStaticPaths() {
+  return getDetailServices().map((s) => ({
+    params: { slug: s.slug },
+    props: { service: s },
+  }));
+}
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const related = getRelated(service.related);
+
+// FAQPage JSON-LD schema
+const faqSchema = service.faq.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: service.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+} : null;
+---
+<Layout
+  title={`${service.title} · Hizmetler`}
+  description={service.heroDescription}
+>
+  {faqSchema && (
+    <script
+      slot="head"
+      type="application/ld+json"
+      set:html={JSON.stringify(faqSchema)}
+    />
+  )}
+
+  <!-- BREADCRUMB -->
+  <nav class="breadcrumb" aria-label="Konum">
+    <div class="container">
+      <ol>
+        <li><a href="/">Anasayfa</a></li>
+        <li><a href="/hizmetler">Hizmetler</a></li>
+        <li aria-current="page">{service.title}</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <span class="badge badge-soft">{service.category}</span>
+      <h1>{service.title}.</h1>
+      <p class="lead">{service.heroDescription}</p>
+      <div class="page-hero-ctas">
+        <a class="btn btn-primary" href="/iletisim">Görüşme planla</a>
+        <a class="btn btn-ghost" href="#kapsam">Kapsamı incele</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KAPSAM -->
+  <section id="kapsam" class="section">
+    <div class="container">
+      <header class="section-head">
+        <span class="badge badge-soft">Kapsam</span>
+        <h2>Hizmete dahil olan ve olmayan</h2>
+        <p class="muted">Sürpriz fatura olmaması için kapsam baştan net.</p>
+      </header>
+
+      <div class={`scope-grid ${!service.excludes ? 'single' : ''}`}>
+        <div class="scope-card scope-yes">
+          <h3>Pakete dahil</h3>
+          <ul>
+            {service.includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        {service.excludes && (
+          <div class="scope-card scope-no">
+            <h3>Pakete dahil değil</h3>
+            <ul>
+              {service.excludes.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- KIM ICIN -->
+  <section class="section who-section">
+    <div class="container">
+      <header class="section-head">
+        <span class="badge badge-accent">Kim için uygun</span>
+        <h2>Bu hizmetten en çok kim faydalanır?</h2>
+      </header>
+
+      <div class="who-grid">
+        {service.whoFor.map((w) => (
+          <div class="who-card">
+            <span class="who-mark">✓</span>
+            <p>{w}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SUREC -->
+  <section class="section">
+    <div class="container">
+      <header class="section-head">
+        <span class="badge badge-soft">Süreç</span>
+        <h2>Nasıl çalışıyoruz?</h2>
+        <p class="muted">Şeffaf bir süreç. Her adımda ne olacağını biliyorsunuz.</p>
+      </header>
+
+      <ol class="steps">
+        {service.process.map((step) => (
+          <li class="step">
+            <div class="step-num">{step.num}</div>
+            <div class="step-body">
+              <h4>{step.title}</h4>
+              <p>{step.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- FIYATLAMA -->
+  <section class="section pricing-approach-section">
+    <div class="container">
+      <div class="pricing-block">
+        <span class="badge badge-accent">Fiyatlandırma yaklaşımı</span>
+        <h2>{service.title} nasıl fiyatlanıyor?</h2>
+        <p>{service.pricingApproach}</p>
+        <a class="btn btn-primary" href="/iletisim">Size özel teklif alın</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SSS -->
+  {service.faq.length > 0 && (
+    <section class="section faq-section">
+      <div class="container">
+        <header class="section-head">
+          <span class="badge badge-soft">Sıkça Sorulan</span>
+          <h2>{service.title} hakkında</h2>
+        </header>
+
+        <div class="faq-grid">
+          {service.faq.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <p class="faq-foot">
+          Tüm soruları görmek için <a href="/sss">SSS sayfasına</a> göz atın.
+        </p>
+      </div>
+    </section>
+  )}
+
+  <!-- RELATED -->
+  {related.length > 0 && (
+    <section class="section related-section">
+      <div class="container">
+        <header class="section-head">
+          <span class="badge badge-soft">İlgili Hizmetler</span>
+          <h2>Beraber daha güçlü</h2>
+        </header>
+
+        <div class="related-grid">
+          {related.map((r) => (
+            <a class="related-card" href={r.externalRoute ?? `/hizmetler/${r.slug}`}>
+              <div class="rc-cat">{r.category}</div>
+              <h3>{r.title}</h3>
+              <p>{r.shortDescription}</p>
+              <span class="rc-arrow">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA -->
+  <section class="section cta-section">
+    <div class="container cta-strip">
+      <div>
+        <h2>{service.title} hakkında konuşalım.</h2>
+        <p class="muted">15 dakikalık ön görüşmede ihtiyacınızı dinleyip net bir öneri hazırlayalım.</p>
+      </div>
+      <a class="btn btn-accent" href="/iletisim">Görüşme planla →</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* BREADCRUMB */
+  .breadcrumb {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-3);
+  }
+  .breadcrumb ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-size: 13px;
+  }
+  .breadcrumb li {
+    color: var(--color-muted);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .breadcrumb li:not(:last-child)::after {
+    content: '/';
+    color: var(--color-border);
+    margin-left: var(--space-2);
+  }
+  .breadcrumb a {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  .breadcrumb a:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .breadcrumb [aria-current="page"] {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  /* HERO */
+  .page-hero {
+    padding-block: var(--space-8) var(--space-7);
+    background:
+      radial-gradient(circle at 90% 20%, rgba(201, 152, 90, 0.12), transparent 60%),
+      radial-gradient(circle at 10% 90%, rgba(45, 74, 62, 0.08), transparent 60%);
+  }
+  .page-hero-inner { max-width: 760px; }
+  .page-hero h1 { margin: var(--space-3) 0 var(--space-4); }
+  .page-hero p { margin: 0 0 var(--space-5); }
+  .page-hero-ctas { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+
+  /* SECTION HEAD */
+  .section-head {
+    max-width: 720px;
+    margin: 0 auto var(--space-6);
+    text-align: center;
+  }
+  .section-head .badge { margin-bottom: var(--space-3); }
+  .section-head h2 { margin-bottom: var(--space-3); }
+  .section-head p { margin: 0; }
+
+  /* SCOPE */
+  .scope-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .scope-grid.single { grid-template-columns: 1fr; max-width: 720px; }
+  @media (max-width: 720px) { .scope-grid { grid-template-columns: 1fr; } }
+  .scope-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+  .scope-card h3 { margin: 0 0 var(--space-4); font-size: 18px; }
+  .scope-yes h3 { color: var(--color-primary); }
+  .scope-no h3 { color: var(--color-muted); }
+  .scope-card ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .scope-card li {
+    font-size: 14px;
+    color: var(--color-text);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding-block: 6px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .scope-card li:last-child { border-bottom: none; }
+  .scope-yes li::before { content: '✓'; color: var(--color-primary); font-weight: 800; flex-shrink: 0; }
+  .scope-no li::before { content: '×'; color: var(--color-muted); font-weight: 800; flex-shrink: 0; font-size: 16px; }
+
+  /* WHO */
+  .who-section { background: #F2F0EA; }
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  @media (max-width: 720px) { .who-grid { grid-template-columns: 1fr; } }
+  .who-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    display: flex;
+    gap: var(--space-3);
+  }
+  .who-mark {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 12px;
+  }
+  .who-card p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--color-text); }
+
+  /* STEPS */
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+  }
+  @media (max-width: 920px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
+  .step {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+  }
+  .step-num {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-3);
+  }
+  .step-body h4 { font-size: 18px; margin: 0 0 var(--space-2); }
+  .step-body p { font-size: 14px; color: var(--color-muted); line-height: 1.55; margin: 0; }
+
+  /* PRICING APPROACH */
+  .pricing-approach-section { background: #F2F0EA; }
+  .pricing-block {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-radius: var(--radius-xl);
+    padding: var(--space-7);
+    text-align: center;
+  }
+  .pricing-block .badge { margin-bottom: var(--space-3); }
+  .pricing-block h2 { color: var(--color-bg); margin: 0 0 var(--space-4); }
+  .pricing-block p {
+    color: rgba(250, 250, 247, 0.85);
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 0 0 var(--space-5);
+  }
+  .pricing-block .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-text);
+  }
+  .pricing-block .btn-primary:hover { background: #B8884A; color: var(--color-text); }
+
+  /* FAQ */
+  .faq-grid {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .faq-grid details {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .faq-grid summary {
+    cursor: pointer;
+    padding: var(--space-4) var(--space-5);
+    font-size: 16px;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .faq-grid summary::-webkit-details-marker { display: none; }
+  .faq-grid summary::after {
+    content: '+';
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--color-accent);
+    flex-shrink: 0;
+    transition: transform 0.2s var(--ease);
+  }
+  .faq-grid details[open] summary::after { transform: rotate(45deg); }
+  .faq-grid details p {
+    margin: 0;
+    padding: 0 var(--space-5) var(--space-5);
+    font-size: 15px;
+    color: var(--color-muted);
+    line-height: 1.6;
+  }
+  .faq-foot {
+    text-align: center;
+    margin: var(--space-5) auto 0;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  .faq-foot a { color: var(--color-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* RELATED */
+  .related-section { background: #F2F0EA; }
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+  @media (max-width: 920px) { .related-grid { grid-template-columns: 1fr; } }
+  .related-card {
+    position: relative;
+    display: block;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .related-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-primary);
+    box-shadow: 0 16px 32px -16px rgba(20, 32, 26, 0.16);
+    color: var(--color-text);
+  }
+  .rc-cat {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: var(--space-2);
+  }
+  .related-card h3 { margin: 0 0 var(--space-2); font-size: 18px; }
+  .related-card p { margin: 0 0 var(--space-3); font-size: 14px; color: var(--color-muted); }
+  .rc-arrow {
+    font-size: 16px;
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  /* CTA */
+  .cta-strip {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-5);
+    align-items: center;
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-radius: var(--radius-xl);
+    padding: var(--space-7);
+    background-image: radial-gradient(circle at 90% 50%, rgba(201, 152, 90, 0.18), transparent 50%);
+  }
+  @media (max-width: 720px) { .cta-strip { grid-template-columns: 1fr; } }
+  .cta-strip h2 { color: var(--color-bg); margin: 0 0 var(--space-2); }
+  .cta-strip .muted { color: rgba(250, 250, 247, 0.78); margin: 0; }
+  .cta-strip .btn { justify-self: end; }
+  @media (max-width: 720px) { .cta-strip .btn { justify-self: start; } }
+</style>
