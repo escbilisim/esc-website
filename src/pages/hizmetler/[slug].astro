@@ -63,6 +63,32 @@ const faqSchema = service.faq.length > 0 ? {
     </div>
   </section>
 
+  {service.partner && (
+    <section class="partner-banner">
+      <div class="container partner-inner">
+        <div class="partner-mark">
+          <span class="partner-tag">Partner ile</span>
+          <a href={service.partner.url} target="_blank" rel="noopener noreferrer">
+            <img src={service.partner.logoUrl} alt={service.partner.name} class="partner-logo" />
+          </a>
+        </div>
+        <p class="partner-note">{service.partner.note}</p>
+      </div>
+    </section>
+  )}
+
+  <!-- FIYATLAMA -->
+  <section class="section pricing-approach-section">
+    <div class="container">
+      <div class="pricing-block">
+        <span class="badge badge-accent">Fiyatlandırma yaklaşımı</span>
+        <h2>{service.title} nasıl fiyatlanıyor?</h2>
+        <p>{service.pricingApproach}</p>
+        <a class="btn btn-primary" href="/iletisim">Size özel teklif alın</a>
+      </div>
+    </div>
+  </section>
+
   <!-- KAPSAM -->
   <section id="kapsam" class="section">
     <div class="container">
@@ -130,18 +156,6 @@ const faqSchema = service.faq.length > 0 ? {
           </li>
         ))}
       </ol>
-    </div>
-  </section>
-
-  <!-- FIYATLAMA -->
-  <section class="section pricing-approach-section">
-    <div class="container">
-      <div class="pricing-block">
-        <span class="badge badge-accent">Fiyatlandırma yaklaşımı</span>
-        <h2>{service.title} nasıl fiyatlanıyor?</h2>
-        <p>{service.pricingApproach}</p>
-        <a class="btn btn-primary" href="/iletisim">Size özel teklif alın</a>
-      </div>
     </div>
   </section>
 
@@ -363,6 +377,45 @@ const faqSchema = service.faq.length > 0 ? {
   }
   .step-body h4 { font-size: 18px; margin: 0 0 var(--space-2); }
   .step-body p { font-size: 14px; color: var(--color-muted); line-height: 1.55; margin: 0; }
+
+  /* PARTNER BANNER */
+  .partner-banner {
+    padding-block: var(--space-6);
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+  }
+  .partner-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+  @media (max-width: 720px) { .partner-inner { flex-direction: column; align-items: flex-start; gap: var(--space-3); } }
+  .partner-mark {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+  .partner-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .partner-logo {
+    height: 36px;
+    width: auto;
+    display: block;
+  }
+  .partner-note {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-muted);
+    line-height: 1.6;
+    flex: 1;
+  }
 
   /* PRICING APPROACH */
   .pricing-approach-section { background: #F2F0EA; }

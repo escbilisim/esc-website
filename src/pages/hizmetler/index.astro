@@ -13,33 +13,37 @@ const byCategory = sorted.reduce<Record<string, typeof services>>((acc, s) => {
 }, {});
 ---
 <Layout
-  title="Hizmetler · Tek elden 9 IT çözümü"
-  description="ESC Bilişim'in 9 hizmet kategorisi: donanım ve yazılım tedariği, ESC Network, IT destek paketleri, web tasarımı, SEO, sosyal medya ve dijital pazarlama."
+  title="Hizmetler · Tek elden 16 IT çözümü"
+  description="ESC Bilişim'in 16 hizmeti: ESC Network konsolide tedarik, kurumsal e-posta, IT destek paketleri; yazılım kategorisinde web tasarımı, Microsoft 365 ve Google Workspace kurulumu, custom yazılım, mobil uygulama; dijital varlık ve pazarlama; eğitim hizmetleri (Microsoft 365, Google Workspace, kurumsal bilgi güvenliği, KVKK, Claude AI)."
 >
   <!-- HERO -->
   <section class="page-hero">
     <div class="container page-hero-inner">
       <span class="badge badge-soft">Hizmetler</span>
-      <h1>Tek elden<br>9 IT çözümü.</h1>
+      <h1>Tek elden<br>16 IT çözümü.</h1>
       <p class="lead">
-        Donanım, yazılım, destek ve dijital. İşinizin IT tarafını tamamen size devrediyoruz.
-        Tüm hizmetlerde aynı prensip: şeffaf fiyatlandırma, sözleşmesiz çalışma, sürtünmesiz teslim.
+        Donanım ve yazılımı ESC Network üzerinden bayilik fiyatına; aylık destek, yazılım bakımı ve dijital
+        hizmetler tek elden. Her hizmette aynı prensip: şeffaf fiyatlandırma, sözleşmesiz çalışma, sürtünmesiz teslim.
       </p>
     </div>
   </section>
 
   <!-- CATEGORY-GROUPED SERVICES -->
-  {Object.entries(byCategory).map(([category, list]) => (
-    <section class="section cat-section">
+  {Object.entries(byCategory).map(([category, list], idx) => {
+    const variant =
+      category === 'Konsolide Tedarik' ? 'dark' :
+      idx % 2 === 0 ? 'light' : 'tinted';
+    return (
+    <section class={`section cat-section cat-section--${variant}`}>
       <div class="container">
         <header class="cat-head">
           <span class="badge badge-accent">{category}</span>
           <h2>{
-            category === 'Tedarik' ? 'Donanım ve yazılım tedariği' :
-            category === 'Kolektif Alım' ? 'ESC Network' :
+            category === 'Konsolide Tedarik' ? 'ESC Network · donanım ve yazılım tedariği' :
             category === 'Aylık Destek' ? 'Aylık IT Destek' :
-            category === 'Bakım' ? 'Yazılım bakım hizmetleri' :
+            category === 'Yazılım' ? 'Yazılım · web, kurumsal kurulum, custom geliştirme' :
             category === 'Dijital' ? 'Dijital varlık ve pazarlama' :
+            category === 'Eğitim' ? 'Eğitim ve uzmanlaşma' :
             category
           }</h2>
         </header>
@@ -60,7 +64,8 @@ const byCategory = sorted.reduce<Record<string, typeof services>>((acc, s) => {
         </div>
       </div>
     </section>
-  ))}
+    );
+  })}
 
   <!-- WHY ALL UNDER ONE ROOF -->
   <section class="section why-section">
@@ -111,8 +116,20 @@ const byCategory = sorted.reduce<Record<string, typeof services>>((acc, s) => {
   .page-hero h1 { margin: var(--space-3) 0 var(--space-4); }
   .page-hero p { margin: 0; }
 
-  .cat-section { padding-block: var(--space-7); }
-  .cat-section:nth-of-type(odd) { background: #F2F0EA; }
+  .cat-section { padding-block: var(--space-8); }
+  .cat-section--light  { background: var(--color-bg); }
+  .cat-section--tinted { background: #E8E5DC; }
+  .cat-section--dark   {
+    background: var(--color-primary);
+    background-image: radial-gradient(circle at 90% 10%, rgba(201, 152, 90, 0.14), transparent 55%);
+  }
+  .cat-section--dark h2,
+  .cat-section--dark .cat-head .badge { color: var(--color-bg); }
+  .cat-section--dark .cat-head .badge {
+    background: rgba(250, 250, 247, 0.12);
+    border-color: rgba(250, 250, 247, 0.2);
+  }
+
   .cat-head { margin-bottom: var(--space-6); }
   .cat-head .badge { margin-bottom: var(--space-2); }
   .cat-head h2 { margin: 0; }
@@ -136,7 +153,6 @@ const byCategory = sorted.reduce<Record<string, typeof services>>((acc, s) => {
     color: var(--color-text);
     transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
   }
-  .cat-section:nth-of-type(odd) .service-card { background: var(--color-bg); }
   .service-card:hover {
     transform: translateY(-3px);
     border-color: var(--color-primary);
@@ -153,6 +169,21 @@ const byCategory = sorted.reduce<Record<string, typeof services>>((acc, s) => {
   .service-card.featured .card-cat { color: var(--color-accent); }
   .service-card.featured .card-arrow { color: var(--color-accent); }
   .service-card.featured:hover { color: var(--color-bg); }
+
+  /* Tinted (zebra) zeminde kart Bone'da kalsın · kontrast korunur */
+  .cat-section--tinted .service-card { background: var(--color-bg); }
+
+  /* Dark zeminde featured kart Honey'ye dönsün, normal kartlar beyaz kalır */
+  .cat-section--dark .service-card.featured {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-text);
+  }
+  .cat-section--dark .service-card.featured h3 { color: var(--color-text); }
+  .cat-section--dark .service-card.featured p { color: rgba(20, 32, 26, 0.78); }
+  .cat-section--dark .service-card.featured .card-cat,
+  .cat-section--dark .service-card.featured .card-arrow { color: var(--color-primary); }
+  .cat-section--dark .service-card.featured:hover { color: var(--color-text); }
 
   .card-tag {
     position: absolute;
